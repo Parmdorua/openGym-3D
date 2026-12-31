@@ -21,9 +21,13 @@ export default function Exercise3D({ ex, threeId, body = 'male', fallback, compa
   const canvasRef = useRef(null)
   const wrapRef = useRef(null)
   const playerRef = useRef(null)
+  const bootRef = useRef(null)      // import + create the player once per mount
+  const seqRef = useRef(0)          // latest load wins
+  const aliveRef = useRef(true)
   const visibleRef = useRef(true)
   const playingRef = useRef(true)
   const [status, setStatus] = useState('loading')
+  const [failedKey, setFailedKey] = useState(null)
   const [playing, setPlaying] = useState(true)
   const [speed, setSpeed] = useState(1)
   const [mistake, setMistake] = useState(null)
@@ -34,40 +38,62 @@ export default function Exercise3D({ ex, threeId, body = 'male', fallback, compa
   const mistakes = info?.mistakes || []
   const muscles = info?.muscles || []
 
+  const key = threeId + '|' + body
+
+  // The player (WebGL context, renderer, lights, controls, skin cache) lives for the whole mount;
+  // switching exercise or body only reloads the clip on the same instance. `load()` aborts its
+  // previous request and swaps the meshes once the new clip is ready, so nothing is torn down on
+  // every switch. Only unmounting disposes it.
   useEffect(() => {
-    let disposed = false
+    aliveRef.current = true
+    return () => {
+      aliveRef.current = false
+      const p = playerRef.current
+      playerRef.current = null
+      bootRef.current = null
+      p?.dispose()
+    }
+  }, [])
+
+  useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas || !threeId) return
-    setStatus('loading')
+    let cancelled = false
+    const seq = ++seqRef.current
     setMistake(null)
     setWrong(true)
+    // Keep the previous model on screen while the next one loads (no flash, no spinner);
+    // only a first load or a retry after an error shows the loading state.
+    setStatus(s => (s === 'ready' && playerRef.current ? s : 'loading'))
     ;(async () => {
       try {
-        const { ExercisePlayer } = await import('./three-player/index.js')
-        if (disposed) return
-        // No `onMuscle`: the player's body-pick handler stays off, and all major muscles
-        // loaded below stay highlighted. Only drag-to-rotate is kept on the canvas.
-        const player = new ExercisePlayer(canvas, {
-          data: dataBase(),
-          accent: 0x03d173,
-        })
-        playerRef.current = player
-        player.speed = speed
+        if (!bootRef.current) {
+          bootRef.current = import('./three-player/index.js').then(({ ExercisePlayer }) => {
+            if (!aliveRef.current || !canvasRef.current) return null
+            // No `onMuscle`: the player's body-pick handler stays off, and all major muscles
+            // loaded below stay highlighted. Only drag-to-rotate is kept on the canvas.
+            const p = new ExercisePlayer(canvasRef.current, {
+              data: dataBase(),
+              accent: 0x03d173,
+            })
+            p.speed = speed
+            playerRef.current = p
+            return p
+          }).catch(err => { bootRef.current = null; throw err })
+        }
+        const player = await bootRef.current
+        if (cancelled || seq !== seqRef.current || !player) return
         const ok = await player.load(threeId, body, muscles.map(m => m.share))
-        if (disposed) { player.dispose(); return }
-        if (!ok) { setStatus('error'); return }
+        if (cancelled || seq !== seqRef.current) return
+        if (!ok) { setFailedKey(key); setStatus('error'); return }
+        player.compare(null, true)
         if (!playingRef.current) player.pause()
         setStatus('ready')
       } catch (err) {
-        if (!disposed) setStatus('error')
+        if (!cancelled && seq === seqRef.current) { setFailedKey(key); setStatus('error') }
       }
     })()
-    return () => {
-      disposed = true
-      const p = playerRef.current
-      playerRef.current = null
-      p?.dispose()
-    }
+    return () => { cancelled = true }
   }, [threeId, body])
 
   useEffect(() => { if (playerRef.current) playerRef.current.speed = speed }, [speed])
@@ -95,7 +121,9 @@ export default function Exercise3D({ ex, threeId, body = 'male', fallback, compa
     return () => io.disconnect()
   }, [status])
 
-  if (status === 'error') return fallback || null
+  // Fall back to the stock media only for the exercise that actually failed; another exercise
+  // reuses the same mount and gets a fresh try.
+  if (status === 'error' && failedKey === key) return fallback || null
 
   const pick = m => { setMistake(m); if (m) setWrong(true) }
 
@@ -103,7 +131,7 @@ export default function Exercise3D({ ex, threeId, body = 'male', fallback, compa
     // data-swipe-ignore: OpenGym's SwipeCards leaves any drag starting here to OrbitControls,
     // so sideways rotation never turns the workout card.
     <div ref={wrapRef} data-swipe-ignore="" className={'ex3d' + (compact ? ' compact' : '') + (mini ? ' mini' : '')}>
-      <canvas key={threeId + '-' + body} ref={canvasRef} className="ex3d-canvas" />
+      <canvas ref={canvasRef} className="ex3d-canvas" />
       {status === 'loading' && <div className="ex3d-loading">3D 加载中…</div>}
       {mistakes.length > 0 && (
         <div className="ex3d-top">

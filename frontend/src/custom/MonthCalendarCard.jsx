@@ -36,6 +36,17 @@ const MAX_TAGS = 3
 const EN_OF = {}
 Object.values(PART).forEach(p => { EN_OF[p.zh] = p.en })
 const PARTS = Object.keys(EN_OF)
+// 7 个部位各自的识别色（与 month-calendar.css 的 .mc-p-* 对应）：标签按部位着色，不再按名次固定红/橙/黄
+const PART_LIST = [
+  { id: 'chest', zh: '胸', en: 'Chest' },
+  { id: 'back', zh: '背', en: 'Back' },
+  { id: 'core', zh: '腹', en: 'Core' },
+  { id: 'delt', zh: '肩', en: 'Delt' },
+  { id: 'arm', zh: '臂', en: 'Arm' },
+  { id: 'glute', zh: '臀', en: 'Glute' },
+  { id: 'leg', zh: '腿', en: 'Leg' },
+]
+const ID_OF = Object.fromEntries(PART_LIST.map(p => [p.zh, p.id]))
 
 const isZh = () => String(getLang() || '').toLowerCase().startsWith('zh')
 
@@ -59,7 +70,7 @@ function topParts(load) {
   return PARTS.filter(zh => sums[zh])
     .sort((a, b) => sums[b] - sums[a])
     .slice(0, MAX_TAGS)
-    .map(zh => (isZh() ? zh : EN_OF[zh]))
+    .map(zh => ({ id: ID_OF[zh], label: isZh() ? zh : EN_OF[zh] }))
 }
 
 /* 统计页的月视图卡片：版式照搬首页「连续 N 周」弹出的官方月历，
@@ -115,7 +126,7 @@ export default function MonthCalendarCard() {
         }}>
         <span className={'mc-bar' + (dot ? ' ' + dot : '')}>{d}</span>
         <span className="mc-dur">{info ? fmtShort(info.ms) : ''}</span>
-        {tags.length > 0 && <span className="mc-tags">{tags.map((tag, i) => <span key={tag} className={'mc-tag mc-t' + (i + 1)}>{tag}</span>)}</span>}
+        {tags.length > 0 && <span className="mc-tags">{tags.map(tag => <span key={tag.id} className={'mc-tag mc-p-' + tag.id}>{tag.label}</span>)}</span>}
       </button>
     )
   }
@@ -138,6 +149,9 @@ export default function MonthCalendarCard() {
         <span><i style={{ background: 'var(--acc)' }} />{t('Trained')}</span>
         <span><i style={{ background: 'var(--label-3)' }} />{t('Planned')}</span>
         <span><i style={{ background: 'var(--orange)' }} />{t('Rescheduled')}</span>
+      </div>
+      <div className="mc-partkey">
+        {PART_LIST.map(p => <span key={p.id}><i className={'mc-p-' + p.id} />{isZh() ? p.zh : p.en}</span>)}
       </div>
       <div className="small dim mc-hint">{t('Tap a trained day for details · tap any other day to plan a session')}</div>
     </div>

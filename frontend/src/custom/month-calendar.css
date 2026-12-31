@@ -113,17 +113,21 @@
   font-size: clamp(9px, 3.1vw, 14px);
   line-height: 1;
   border-radius: 3px;
-  background: #2FAD4F;
+  background: var(--mc-p, #2FAD4F);
   color: #000;
   font-weight: 400;
   white-space: nowrap;
   overflow: hidden;
 }
 
-/* 前三个部位：红、橙、黄；第 4、5 个部位统一绿色（默认值） */
-.mc-tag.mc-t1 { background: #F25946; }
-.mc-tag.mc-t2 { background: #FA8628; }
-.mc-tag.mc-t3 { background: #FFC113; }
+/* 7 个部位的识别色：标签与下方图例共用同一组色 */
+.mc-p-chest { --mc-p: #F25946; }   /* 胸 · 红 */
+.mc-p-back  { --mc-p: #4D8DFF; }   /* 背 · 蓝 */
+.mc-p-core  { --mc-p: #FFC113; }   /* 腹 · 黄 */
+.mc-p-delt  { --mc-p: #B07CFF; }   /* 肩 · 紫 */
+.mc-p-arm   { --mc-p: #12B5B0; }   /* 臂 · 青 */
+.mc-p-glute { --mc-p: #FA8628; }   /* 臀 · 橙 */
+.mc-p-leg   { --mc-p: #2FAD4F; }   /* 腿 · 绿 */
 
 .mc-legend {
   display: flex;
@@ -141,5 +145,18 @@
   border-radius: 50%;
   margin-inline-end: 5px;
 }
+
+/* 部位配色图例：小色块 + 单字，和标签一一对应 */
+.mc-partkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  justify-content: center;
+  margin-top: 8px;
+  font-size: var(--fs-caption);
+  color: var(--label-2);
+}
+.mc-partkey span { display: inline-flex; align-items: center; gap: 4px; }
+.mc-partkey i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--mc-p); }
 
 .mc-hint { text-align: center; margin-top: 10px; }
