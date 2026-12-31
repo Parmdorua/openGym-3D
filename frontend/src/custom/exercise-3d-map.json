@@ -1,0 +1,1118 @@
+{
+  "1004": {
+    "id": "band-squat",
+    "by": "ai"
+  },
+  "1018": {
+    "id": "band-shrug",
+    "by": "ai"
+  },
+  "1041": {
+    "id": "lever-lying-chest-press-plate-loaded",
+    "by": "ai"
+  },
+  "1044": {
+    "id": "plate-pinch",
+    "by": "ai"
+  },
+  "1045": {
+    "id": "seated-barbell-military-press",
+    "by": "manual"
+  },
+  "1060": {
+    "id": "barbell-hip-thrust",
+    "by": "ai"
+  },
+  "1068": {
+    "id": "cable-tricep-kickback",
+    "by": "manual"
+  },
+  "1080": {
+    "id": "suspension-inverted-row",
+    "by": "ai"
+  },
+  "1084": {
+    "id": "suspension-mountain-climber",
+    "by": "ai"
+  },
+  "1086": {
+    "id": "suspension-power-pull",
+    "by": "ai"
+  },
+  "1101": {
+    "id": "suspension-assisted-single-leg-squat",
+    "by": "manual"
+  },
+  "1113": {
+    "id": "suspension-face-pull",
+    "by": "manual"
+  },
+  "1139": {
+    "id": "suspension-split-fly",
+    "by": "manual"
+  },
+  "1143": {
+    "id": "suspension-squat",
+    "by": "manual"
+  },
+  "1157": {
+    "id": "suspension-assisted-hip-hinge",
+    "by": "manual"
+  },
+  "1160": {
+    "id": "burpee",
+    "by": "ai"
+  },
+  "1164": {
+    "id": "smith-machine-calf-raise",
+    "by": "manual"
+  },
+  "1168": {
+    "id": "abdominals-stretch-variation-one",
+    "by": "manual"
+  },
+  "1176": {
+    "id": "dumbbell-incline-front-raise",
+    "by": "ai"
+  },
+  "1197": {
+    "id": "bodyweight-squat",
+    "by": "manual"
+  },
+  "1206": {
+    "id": "cable-pull-through",
+    "by": "ai"
+  },
+  "1241": {
+    "id": "bird-dog",
+    "by": "ai"
+  },
+  "1246": {
+    "id": "hollow-body-hold",
+    "by": "manual"
+  },
+  "1299": {
+    "id": "incline-machine-chest-press",
+    "by": "manual"
+  },
+  "1300": {
+    "id": "decline-machine-chest-press",
+    "by": "manual"
+  },
+  "1311": {
+    "id": "wide-push-up",
+    "by": "manual"
+  },
+  "1359": {
+    "id": "smith-machine-bent-over-row",
+    "by": "manual"
+  },
+  "1373": {
+    "id": "eccentric-calf-lowers",
+    "by": "manual"
+  },
+  "1374": {
+    "id": "2-to-1-landing",
+    "by": "manual"
+  },
+  "1379": {
+    "id": "seated-calf-raise",
+    "by": "manual"
+  },
+  "1409": {
+    "id": "barbell-glute-bridge",
+    "by": "ai"
+  },
+  "1425": {
+    "id": "machine-45-degree-single-leg-press",
+    "by": "manual"
+  },
+  "1429": {
+    "id": "wide-grip-pull-up",
+    "by": "ai"
+  },
+  "1451": {
+    "id": "machine-dips",
+    "by": "manual"
+  },
+  "1452": {
+    "id": "machine-crunch",
+    "by": "manual"
+  },
+  "1460": {
+    "id": "walking-lunge",
+    "by": "ai"
+  },
+  "1489": {
+    "id": "sissy-squat",
+    "by": "ai"
+  },
+  "1513": {
+    "id": "band-good-morning",
+    "by": "ai"
+  },
+  "1522": {
+    "id": "hang-snatch",
+    "by": "manual"
+  },
+  "1526": {
+    "id": "barbell-muscle-snatch",
+    "by": "ai"
+  },
+  "1530": {
+    "id": "barbell-power-snatch",
+    "by": "ai"
+  },
+  "1533": {
+    "id": "barbell-snatch",
+    "by": "ai"
+  },
+  "1543": {
+    "id": "barbell-stiff-leg-deadlifts",
+    "by": "manual"
+  },
+  "1557": {
+    "id": "dumbbell-walking-lunges",
+    "by": "ai"
+  },
+  "1595": {
+    "id": "smith-machine-front-squat",
+    "by": "manual"
+  },
+  "1628": {
+    "id": "spider-curl",
+    "by": "manual"
+  },
+  "1670": {
+    "id": "dumbbell-standing-single-arm-curl",
+    "by": "manual"
+  },
+  "1700": {
+    "id": "dumbbell-push-press",
+    "by": "ai"
+  },
+  "1760": {
+    "id": "dumbbell-goblet-squat",
+    "by": "ai"
+  },
+  "1860": {
+    "id": "back-extension",
+    "by": "manual"
+  },
+  "1873": {
+    "id": "machine-plate-loaded-leg-extension",
+    "by": "manual"
+  },
+  "1899": {
+    "id": "adductor-groin-stretch",
+    "by": "manual"
+  },
+  "2071": {
+    "id": "single-leg-hip-thrust",
+    "by": "ai"
+  },
+  "2141": {
+    "id": "arc-trainer",
+    "by": "manual"
+  },
+  "2154": {
+    "id": "band-glute-bridge",
+    "by": "manual"
+  },
+  "2267": {
+    "id": "machine-leg-press",
+    "by": "manual"
+  },
+  "2290": {
+    "id": "dumbbell-bulgarian-split-squat",
+    "by": "ai"
+  },
+  "2291": {
+    "id": "wide-grip-lat-pulldown",
+    "by": "manual"
+  },
+  "2458": {
+    "id": "wall-ball",
+    "by": "ai"
+  },
+  "2487": {
+    "id": "dumbbell-rear-delt-fly",
+    "by": "ai"
+  },
+  "2569": {
+    "id": "cossack-squat",
+    "by": "ai"
+  },
+  "2612": {
+    "id": "jump-rope",
+    "by": "ai"
+  },
+  "2665": {
+    "id": "lever-lateral-wide-pulldown",
+    "by": "ai"
+  },
+  "2910": {
+    "id": "dumbbell-suitcase-carry",
+    "by": "ai"
+  },
+  "2917": {
+    "id": "dumbbell-farmer-carry",
+    "by": "ai"
+  },
+  "2921": {
+    "id": "pike-push-up",
+    "by": "ai"
+  },
+  "2950": {
+    "id": "belt-squat",
+    "by": "manual"
+  },
+  "2951": {
+    "id": "machine-horizontal-leg-press",
+    "by": "manual"
+  },
+  "2963": {
+    "id": "weighted-parallel-bar-straight-leg-raise",
+    "by": "manual"
+  },
+  "2966": {
+    "id": "dumbbell-front-squat",
+    "by": "ai"
+  },
+  "2968": {
+    "id": "dumbbell-thruster",
+    "by": "ai"
+  },
+  "3017": {
+    "id": "pendlay-row",
+    "by": "manual"
+  },
+  "3030": {
+    "id": "barbell-split-squat",
+    "by": "ai"
+  },
+  "3094": {
+    "id": "jumping-jack",
+    "by": "ai"
+  },
+  "3145": {
+    "id": "push-up-plus",
+    "by": "ai"
+  },
+  "3294": {
+    "id": "archer-push-up",
+    "by": "ai"
+  },
+  "3305": {
+    "id": "barbell-thruster",
+    "by": "ai"
+  },
+  "3360": {
+    "id": "bear-crawl",
+    "by": "ai"
+  },
+  "3436": {
+    "id": "supermans",
+    "by": "manual"
+  },
+  "3449": {
+    "id": "dumbbell-russian-twist",
+    "by": "ai"
+  },
+  "3454": {
+    "id": "dumbbell-superman",
+    "by": "ai"
+  },
+  "3470": {
+    "id": "forward-lunge",
+    "by": "manual"
+  },
+  "3576": {
+    "id": "kettlebell-farmers-carry",
+    "by": "ai"
+  },
+  "3593": {
+    "id": "barbell-squat",
+    "by": "ai"
+  },
+  "3622": {
+    "id": "v-up",
+    "by": "ai"
+  },
+  "3691": {
+    "id": "dumbbell-goblet-split-squat",
+    "by": "ai"
+  },
+  "3705": {
+    "id": "squat-thrusts",
+    "by": "ai"
+  },
+  "3709": {
+    "id": "dumbbell-overhead-squat",
+    "by": "ai"
+  },
+  "3893": {
+    "id": "assault-bike",
+    "by": "manual"
+  },
+  "3905": {
+    "id": "arm-circles-front-back",
+    "by": "manual"
+  },
+  "4006": {
+    "id": "abdominals-stretch-variation-two",
+    "by": "manual"
+  },
+  "4031": {
+    "id": "band-hip-abduction",
+    "by": "ai"
+  },
+  "4046": {
+    "id": "kettlebell-sumo-deadlift",
+    "by": "ai"
+  },
+  "4063": {
+    "id": "band-curl",
+    "by": "manual"
+  },
+  "4108": {
+    "id": "arnold-press",
+    "by": "manual"
+  },
+  "4127": {
+    "id": "dead-bug-weighted",
+    "by": "manual"
+  },
+  "4143": {
+    "id": "band-tricep-kickbacks",
+    "by": "ai"
+  },
+  "4384": {
+    "id": "body-saw",
+    "by": "manual"
+  },
+  "4442": {
+    "id": "bulgarian-split-squat",
+    "by": "manual"
+  },
+  "4444": {
+    "id": "kettlebell-assisted-bulgarian-split-squat",
+    "by": "ai"
+  },
+  "4555": {
+    "id": "90-90-hip-switches",
+    "by": "manual"
+  },
+  "4562": {
+    "id": "dumbbell-cossack-squat",
+    "by": "ai"
+  },
+  "4579": {
+    "id": "bodyweight-step-up",
+    "by": "manual"
+  },
+  "4618": {
+    "id": "band-romanian-deadlift",
+    "by": "manual"
+  },
+  "4633": {
+    "id": "worlds-greatest-stretch",
+    "by": "ai"
+  },
+  "4755": {
+    "id": "dumbbell-single-leg-hip-thrust",
+    "by": "ai"
+  },
+  "4756": {
+    "id": "dumbbell-situp",
+    "by": "ai"
+  },
+  "4853": {
+    "id": "dumbbell-lateral-lunge",
+    "by": "ai"
+  },
+  "4861": {
+    "id": "kettlebell-romanian-deadlift",
+    "by": "ai"
+  },
+  "4962": {
+    "id": "barbell-box-squats",
+    "by": "ai"
+  },
+  "4965": {
+    "id": "box-jump",
+    "by": "manual"
+  },
+  "5017": {
+    "id": "pause-squat",
+    "by": "ai"
+  },
+  "5035": {
+    "id": "dumbbell-back-extension",
+    "by": "manual"
+  },
+  "5074": {
+    "id": "landmine-press",
+    "by": "ai"
+  },
+  "5091": {
+    "id": "reverse-grip-barbell-bench-press",
+    "by": "manual"
+  },
+  "5094": {
+    "id": "single-arm-landmine-press",
+    "by": "manual"
+  },
+  "5121": {
+    "id": "dumbbell-sumo-squat",
+    "by": "ai"
+  },
+  "5122": {
+    "id": "barbell-clean-and-jerk",
+    "by": "ai"
+  },
+  "5160": {
+    "id": "close-grip-incline-push-up",
+    "by": "manual"
+  },
+  "5476": {
+    "id": "b-stance-hip-thrust",
+    "by": "manual"
+  },
+  "5637": {
+    "id": "wide-incline-push-up",
+    "by": "manual"
+  },
+  "5702": {
+    "id": "deficit-deadlift",
+    "by": "manual"
+  },
+  "5704": {
+    "id": "hang-power-clean",
+    "by": "manual"
+  },
+  "5737": {
+    "id": "suspension-chest-fly",
+    "by": "manual"
+  },
+  "5738": {
+    "id": "suspension-chest-press",
+    "by": "ai"
+  },
+  "5823": {
+    "id": "barbell-walking-lunge",
+    "by": "ai"
+  },
+  "5857": {
+    "id": "kettlebell-curl",
+    "by": "manual"
+  },
+  "5859": {
+    "id": "kettlebell-front-raise",
+    "by": "ai"
+  },
+  "5921": {
+    "id": "dumbbell-hammer-preacher-curl",
+    "by": "ai"
+  },
+  "6194": {
+    "id": "kettlebell-shrug",
+    "by": "ai"
+  },
+  "6211": {
+    "id": "bicycle-crunches",
+    "by": "manual"
+  },
+  "6220": {
+    "id": "suspension-row",
+    "by": "manual"
+  },
+  "6222": {
+    "id": "suspension-assisted-jump-squat",
+    "by": "manual"
+  },
+  "6232": {
+    "id": "suspension-biceps-curl",
+    "by": "manual"
+  },
+  "6406": {
+    "id": "ez-bar-preacher-curl",
+    "by": "manual"
+  },
+  "6424": {
+    "id": "dumbbell-good-morning",
+    "by": "ai"
+  },
+  "6441": {
+    "id": "band-external-rotation",
+    "by": "manual"
+  },
+  "7230": {
+    "id": "kettlebell-gorilla-row",
+    "by": "ai"
+  },
+  "7384": {
+    "id": "machine-hip-thrust",
+    "by": "manual"
+  },
+  "7549": {
+    "id": "dumbbell-goblet-bulgarian-split-squat",
+    "by": "ai"
+  },
+  "7746": {
+    "id": "nordic-hamstring-curl",
+    "by": "ai"
+  },
+  "8358": {
+    "id": "glute-bridge",
+    "by": "manual"
+  },
+  "8712": {
+    "id": "lever-romanian-deadlift-plate-loaded",
+    "by": "ai"
+  },
+  "9690": {
+    "id": "heel-elevated-dumbbell-front-squat",
+    "by": "manual"
+  },
+  "9819": {
+    "id": "hanging-knee-raises",
+    "by": "ai"
+  },
+  "10168": {
+    "id": "bodyweight-box-squat",
+    "by": "ai"
+  },
+  "0017": {
+    "id": "machine-assisted-pull-up",
+    "by": "manual"
+  },
+  "0025": {
+    "id": "barbell-bench-press",
+    "by": "ai"
+  },
+  "0027": {
+    "id": "barbell-bent-over-row-overhand",
+    "by": "manual"
+  },
+  "0028": {
+    "id": "barbell-clean-and-press",
+    "by": "ai"
+  },
+  "0030": {
+    "id": "barbell-close-grip-bench-press",
+    "by": "ai"
+  },
+  "0031": {
+    "id": "barbell-curl",
+    "by": "ai"
+  },
+  "0032": {
+    "id": "barbell-deadlift",
+    "by": "ai"
+  },
+  "0033": {
+    "id": "decline-barbell-bench-press",
+    "by": "manual"
+  },
+  "0038": {
+    "id": "barbell-drag-curl",
+    "by": "ai"
+  },
+  "0041": {
+    "id": "barbell-front-raise",
+    "by": "ai"
+  },
+  "0042": {
+    "id": "front-squat",
+    "by": "manual"
+  },
+  "0044": {
+    "id": "good-mornings",
+    "by": "manual"
+  },
+  "0046": {
+    "id": "barbell-hack-squat",
+    "by": "ai"
+  },
+  "0047": {
+    "id": "barbell-incline-bench-press",
+    "by": "ai"
+  },
+  "0054": {
+    "id": "alternating-barbell-forward-lunges",
+    "by": "manual"
+  },
+  "0073": {
+    "id": "barbell-pullover",
+    "by": "ai"
+  },
+  "0074": {
+    "id": "barbell-rack-pull",
+    "by": "ai"
+  },
+  "0076": {
+    "id": "barbell-rear-delt-row",
+    "by": "ai"
+  },
+  "0078": {
+    "id": "barbell-reverse-lunge",
+    "by": "manual"
+  },
+  "0085": {
+    "id": "barbell-romanian-deadlift",
+    "by": "ai"
+  },
+  "0095": {
+    "id": "barbell-shrug",
+    "by": "ai"
+  },
+  "0106": {
+    "id": "close-grip-barbell-curl",
+    "by": "manual"
+  },
+  "0113": {
+    "id": "wide-grip-barbell-curl",
+    "by": "manual"
+  },
+  "0117": {
+    "id": "sumo-deadlift",
+    "by": "manual"
+  },
+  "0120": {
+    "id": "barbell-upright-row",
+    "by": "ai"
+  },
+  "0122": {
+    "id": "wide-grip-barbell-bench-press",
+    "by": "manual"
+  },
+  "0126": {
+    "id": "barbell-wrist-curl",
+    "by": "ai"
+  },
+  "0127": {
+    "id": "zercher-squat",
+    "by": "manual"
+  },
+  "0129": {
+    "id": "bench-dips",
+    "by": "manual"
+  },
+  "0151": {
+    "id": "cable-bench-press",
+    "by": "ai"
+  },
+  "0162": {
+    "id": "cable-front-raise",
+    "by": "ai"
+  },
+  "0169": {
+    "id": "cable-incline-bench-press",
+    "by": "ai"
+  },
+  "0175": {
+    "id": "kneeling-cable-crunch",
+    "by": "manual"
+  },
+  "0218": {
+    "id": "wide-grip-seated-cable-row",
+    "by": "manual"
+  },
+  "0219": {
+    "id": "cable-overhead-press",
+    "by": "manual"
+  },
+  "0222": {
+    "id": "cable-side-bend",
+    "by": "ai"
+  },
+  "0241": {
+    "id": "machine-cable-v-bar-push-downs",
+    "by": "manual"
+  },
+  "0246": {
+    "id": "cable-upright-row",
+    "by": "ai"
+  },
+  "0247": {
+    "id": "cable-wrist-curl",
+    "by": "ai"
+  },
+  "0274": {
+    "id": "crunches",
+    "by": "manual"
+  },
+  "0276": {
+    "id": "dead-bug",
+    "by": "ai"
+  },
+  "0277": {
+    "id": "decline-crunch",
+    "by": "ai"
+  },
+  "0279": {
+    "id": "decline-push-up",
+    "by": "ai"
+  },
+  "0282": {
+    "id": "decline-sit-up",
+    "by": "ai"
+  },
+  "0283": {
+    "id": "diamond-push-ups",
+    "by": "ai"
+  },
+  "0284": {
+    "id": "bodyweight-donkey-calf-raise",
+    "by": "manual"
+  },
+  "0289": {
+    "id": "dumbbell-bench-press",
+    "by": "ai"
+  },
+  "0293": {
+    "id": "dumbbell-row-bilateral",
+    "by": "manual"
+  },
+  "0294": {
+    "id": "dumbbell-curl",
+    "by": "manual"
+  },
+  "0297": {
+    "id": "dumbbell-concentration-curl",
+    "by": "ai"
+  },
+  "0300": {
+    "id": "dumbbell-deadlift",
+    "by": "ai"
+  },
+  "0301": {
+    "id": "dumbbell-decline-bench-press",
+    "by": "ai"
+  },
+  "0302": {
+    "id": "dumbbell-decline-chest-fly",
+    "by": "manual"
+  },
+  "0308": {
+    "id": "dumbbell-chest-fly",
+    "by": "manual"
+  },
+  "0310": {
+    "id": "dumbbell-front-raise",
+    "by": "ai"
+  },
+  "0312": {
+    "id": "dumbbell-hammer-curl",
+    "by": "manual"
+  },
+  "0313": {
+    "id": "alternating-hammer-curl",
+    "by": "manual"
+  },
+  "0314": {
+    "id": "dumbbell-incline-bench-press",
+    "by": "ai"
+  },
+  "0318": {
+    "id": "dumbbell-incline-curl",
+    "by": "ai"
+  },
+  "0319": {
+    "id": "dumbbell-incline-chest-fly",
+    "by": "manual"
+  },
+  "0320": {
+    "id": "dumbbell-incline-hammer-curl",
+    "by": "ai"
+  },
+  "0334": {
+    "id": "dumbbell-lateral-raise",
+    "by": "ai"
+  },
+  "0345": {
+    "id": "dumbbell-lying-single-arm-rear-lateral-raise",
+    "by": "ai"
+  },
+  "0352": {
+    "id": "neutral-grip-dumbbell-bench-press",
+    "by": "manual"
+  },
+  "0363": {
+    "id": "dumbbell-single-arm-upright-row",
+    "by": "manual"
+  },
+  "0372": {
+    "id": "dumbbell-preacher-curl",
+    "by": "ai"
+  },
+  "0375": {
+    "id": "dumbbell-pullover",
+    "by": "ai"
+  },
+  "0391": {
+    "id": "seated-dumbbell-curl",
+    "by": "manual"
+  },
+  "0396": {
+    "id": "dumbbell-seated-lateral-raises",
+    "by": "ai"
+  },
+  "0406": {
+    "id": "dumbbell-shrug",
+    "by": "ai"
+  },
+  "0407": {
+    "id": "dumbbell-side-bend",
+    "by": "ai"
+  },
+  "0409": {
+    "id": "dumbbell-single-leg-calf-raise",
+    "by": "ai"
+  },
+  "0413": {
+    "id": "dumbbell-squat",
+    "by": "ai"
+  },
+  "0414": {
+    "id": "standing-alternating-dumbbell-overhead-press",
+    "by": "manual"
+  },
+  "0426": {
+    "id": "standing-dumbbell-overhead-press",
+    "by": "manual"
+  },
+  "0427": {
+    "id": "standing-neutral-grip-dumbbell-overhead-press",
+    "by": "manual"
+  },
+  "0432": {
+    "id": "dumbbell-stiff-leg-deadlift",
+    "by": "ai"
+  },
+  "0437": {
+    "id": "dumbbell-upright-row",
+    "by": "ai"
+  },
+  "0447": {
+    "id": "ez-bar-curl",
+    "by": "manual"
+  },
+  "0452": {
+    "id": "ez-bar-reverse-preacher-curl",
+    "by": "manual"
+  },
+  "0472": {
+    "id": "hanging-leg-raise",
+    "by": "ai"
+  },
+  "0492": {
+    "id": "incline-push-up-depth-jump",
+    "by": "ai"
+  },
+  "0493": {
+    "id": "incline-push-up",
+    "by": "ai"
+  },
+  "0494": {
+    "id": "reverse-grip-incline-push-up",
+    "by": "manual"
+  },
+  "0499": {
+    "id": "inverted-row",
+    "by": "ai"
+  },
+  "0514": {
+    "id": "jump-squats",
+    "by": "ai"
+  },
+  "0534": {
+    "id": "kettlebell-goblet-squat",
+    "by": "ai"
+  },
+  "0549": {
+    "id": "kettlebell-swing",
+    "by": "ai"
+  },
+  "0550": {
+    "id": "kettlebell-thruster",
+    "by": "ai"
+  },
+  "0553": {
+    "id": "two-arm-kettlebell-military-press",
+    "by": "manual"
+  },
+  "0554": {
+    "id": "kettlebell-windmill",
+    "by": "ai"
+  },
+  "0569": {
+    "id": "stability-ball-leg-curl",
+    "by": "manual"
+  },
+  "0573": {
+    "id": "machine-back-extension",
+    "by": "manual"
+  },
+  "0576": {
+    "id": "machine-chest-press",
+    "by": "manual"
+  },
+  "0584": {
+    "id": "machine-lateral-raise",
+    "by": "manual"
+  },
+  "0585": {
+    "id": "machine-leg-extension",
+    "by": "manual"
+  },
+  "0592": {
+    "id": "machine-preacher-curl",
+    "by": "manual"
+  },
+  "0594": {
+    "id": "machine-seated-calf-raise",
+    "by": "manual"
+  },
+  "0596": {
+    "id": "machine-pec-fly",
+    "by": "manual"
+  },
+  "0597": {
+    "id": "machine-hip-abduction",
+    "by": "manual"
+  },
+  "0598": {
+    "id": "machine-hip-adduction",
+    "by": "manual"
+  },
+  "0602": {
+    "id": "reverse-pec-deck",
+    "by": "manual"
+  },
+  "0605": {
+    "id": "standing-calf-raise-machine",
+    "by": "manual"
+  },
+  "0630": {
+    "id": "mountain-climber",
+    "by": "ai"
+  },
+  "0631": {
+    "id": "muscle-up",
+    "by": "ai"
+  },
+  "0652": {
+    "id": "pull-ups",
+    "by": "manual"
+  },
+  "0662": {
+    "id": "push-up",
+    "by": "ai"
+  },
+  "0674": {
+    "id": "chin-ups",
+    "by": "manual"
+  },
+  "0687": {
+    "id": "bodyweight-russian-twist",
+    "by": "manual"
+  },
+  "0688": {
+    "id": "scapular-pull-up",
+    "by": "ai"
+  },
+  "0698": {
+    "id": "band-overhead-press",
+    "by": "manual"
+  },
+  "0710": {
+    "id": "bodyweight-hip-abduction",
+    "by": "manual"
+  },
+  "0736": {
+    "id": "sit-up",
+    "by": "ai"
+  },
+  "0743": {
+    "id": "machine-hack-squat",
+    "by": "manual"
+  },
+  "0748": {
+    "id": "smith-machine-bench-press",
+    "by": "manual"
+  },
+  "0751": {
+    "id": "smith-machine-close-grip-bench-press",
+    "by": "manual"
+  },
+  "0753": {
+    "id": "smith-machine-decline-bench-press",
+    "by": "manual"
+  },
+  "0757": {
+    "id": "smith-machine-incline-bench-press",
+    "by": "manual"
+  },
+  "0765": {
+    "id": "smith-machine-seated-overhead-press",
+    "by": "manual"
+  },
+  "0770": {
+    "id": "smith-machine-squat",
+    "by": "manual"
+  },
+  "0776": {
+    "id": "snatch-pull",
+    "by": "ai"
+  },
+  "0788": {
+    "id": "behind-the-neck-press",
+    "by": "manual"
+  },
+  "0811": {
+    "id": "trap-bar-deadlift",
+    "by": "ai"
+  },
+  "0841": {
+    "id": "weighted-pull-ups",
+    "by": "ai"
+  },
+  "0859": {
+    "id": "wrist-roller",
+    "by": "ai"
+  },
+  "0860": {
+    "id": "cable-kickback",
+    "by": "ai"
+  },
+  "0861": {
+    "id": "machine-seated-cable-row",
+    "by": "manual"
+  },
+  "0872": {
+    "id": "reverse-crunch",
+    "by": "ai"
+  },
+  "0905": {
+    "id": "band-kneeling-pulldown",
+    "by": "ai"
+  },
+  "0907": {
+    "id": "band-lateral-raise",
+    "by": "ai"
+  },
+  "0911": {
+    "id": "band-leg-curl",
+    "by": "manual"
+  },
+  "0970": {
+    "id": "band-assisted-pull-up",
+    "by": "ai"
+  },
+  "0991": {
+    "id": "band-pull-through",
+    "by": "ai"
+  }
+}

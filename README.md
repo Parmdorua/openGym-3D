@@ -1,3 +1,43 @@
+# openGym-3D
+
+> 个人维护的 [openGym](https://github.com/DuarteSantos8/openGym) 增强分支，基于上游 **v1.4.7**。
+> 原则是**用尽量小的补丁叠加功能**，方便随时合并上游更新：官方文件只改必要几行，定制代码集中在
+> `frontend/src/custom/`，对官方文件的全部改动记录在 [`custom.patch`](custom.patch)。
+
+## 这个分支多了什么
+
+- **3D 动作演示**：在动作详情 / 播放页的媒体区域，凡是已匹配 3D 的动作直接渲染可交互的 3D 动画
+  （[TalktoFit 3D Exercises](https://github.com/cihataykas/talktofit-3d-exercises)，684 个动作、男女两套；
+  支持正确 / 错误姿势对比、目标肌群高亮、中文界面、拖动旋转）。
+  未匹配的动作照常播放 openGym 原始 MP4 / 静图；3D 文件缺失或 WebGL 不可用时也会自动回退到原视频。
+  缩略图、分享图、打印图、手表同步等仍然使用 openGym 原始静图。
+  - 映射表：`frontend/src/custom/exercise-3d-map.json`（openGym 动作编号 → 3D 动作 slug）
+  - 3D 资源：`frontend/public/exercise-3d/`（只保留已匹配动作所需的 clips / rigs / equipment，
+    由 `scripts/trim-3d.mjs` 从全量库按映射表裁剪）
+- **统计页月历卡片**：`MonthCalendarCard`，在统计页概览里按月展示训练日历。
+- **没有替换任何原始媒体文件**：`catalogue/media/`、`frontend/public/exercise-media/` 原样保留。
+
+## 合并上游更新
+
+```bash
+git remote add upstream https://github.com/DuarteSantos8/openGym.git   # 只需一次
+git fetch upstream
+git merge upstream/vX.Y.Z
+git apply custom.patch   # 若与新版冲突，按冲突位置手工调整
+```
+
+## 许可
+
+本分支沿用上游 **AGPL-3.0**。新增的 3D 动作数据与播放器来自 TalktoFit 3D Exercises
+（MIT，© 2026 Mustafa Cihat Aykaş），器械模型来自 gym3d（MIT，© 2026 devteamdrew），
+详见 [NOTICE.md](NOTICE.md)。
+
+---
+
+<sub>以下为上游 openGym 的 README 原文，未作改动。</sub>
+
+---
+
 <div align="center">
 
 <p>

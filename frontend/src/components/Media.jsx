@@ -12,6 +12,7 @@ import { useAnimSources } from './Animations.jsx'
 import { OwnMediaFlip } from './OwnExerciseMedia.jsx'
 import { exMediaOf } from '../lib/ex-media.js'
 import { reducedMotion } from '../lib/seasonal.js'
+import Exercise3D, { threeIdOf } from '../custom/Exercise3D.jsx'
 
 // Your own photo or video on this built-in exercise (lib/ex-media.js), or null. The raw entry is
 // selected, then read, so the store hands back the same value until it changes.
@@ -119,7 +120,8 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
     if (!playing && hasClip && el) { delete el.dataset.paused; autoplayMuted(el) }
     setPlaying(p => !p)
   }
-  return (
+  const threeId = threeIdOf(ex)
+  const stock = (
     <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} onClick={onTap}>
       {failed === 'all'
         ? <div className="exmedia-x"><Icon name="dumbbell" /></div>
@@ -148,6 +150,10 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
       )}
     </div>
   )
+  return threeId
+    ? <Exercise3D ex={ex} threeId={threeId} body={body} fallback={stock} compact={compact}
+        mini={mini} minimizable={minimizable} onToggleSize={toggleSize} />
+    : stock
 }
 
 // In the phone app the clips come out of the app package through Capacitor's local server, which

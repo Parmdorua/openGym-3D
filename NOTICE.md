@@ -188,3 +188,33 @@ store requires for a feature (such as Google Play services' Wearable Data Layer 
 system frameworks), without the Corresponding Source of those libraries. Everything else stays
 under the AGPL: openGym's own source, including the code that talks to these libraries, must
 remain available as the license requires.
+
+
+## 3D exercise library and player (this fork)
+
+This fork bundles the [**TalktoFit 3D Exercises**](https://github.com/cihataykas/talktofit-3d-exercises)
+player (transpiled to plain JS in `frontend/src/custom/three-player/`) together with a trimmed subset
+of its motion clips, rigs and skins in `frontend/public/exercise-3d/`. The equipment models under
+`frontend/public/exercise-3d/equipment/` come from **gym3d**. Both are used under the **MIT License**:
+
+> Copyright (c) 2026 Mustafa Cihat Aykaş (TalktoFit 3D Exercises)
+> Copyright (c) 2026 devteamdrew (gym3d equipment models)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The 3D mapping table (`frontend/src/custom/exercise-3d-map.json`) and the glue code
+(`Exercise3D.jsx`, `exercise-3d.css`, `exercise-3d-i18n.js`) are part of this fork and stay under
+the AGPL-3.0 like the rest of openGym. The original openGym media files are not modified.
