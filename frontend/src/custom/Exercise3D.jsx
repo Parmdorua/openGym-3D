@@ -75,7 +75,12 @@ export default function Exercise3D({ ex, threeId, body = 'male', fallback, compa
             const p = new ExercisePlayer(canvasRef.current, {
               data: dataBase(),
               accent: 0x03d173,
+              // 30 fps is smooth enough for the clips and halves GPU work on phones; the
+              // pixel ratio stays below native so the shaded area is smaller on high-DPI screens.
+              maxFps: 30,
             })
+            p.renderer.setPixelRatio(Math.min(1.5, globalThis.devicePixelRatio || 1))
+            p.resize()
             p.speed = speed
             playerRef.current = p
             return p
@@ -100,8 +105,20 @@ export default function Exercise3D({ ex, threeId, body = 'male', fallback, compa
   useEffect(() => {
     const p = playerRef.current
     if (!p || status !== 'ready') return
-    if (playing && visibleRef.current) p.play(); else p.pause()
+    if (playing && visibleRef.current && !document.hidden) p.play(); else p.pause()
   }, [playing, status])
+
+  // A phone in the pocket / app in the background must not keep the loop alive: browsers already
+  // stop rAF for hidden tabs, but an embedded WebView can keep painting, so pause explicitly.
+  useEffect(() => {
+    const onVisibility = () => {
+      const p = playerRef.current
+      if (!p || status !== 'ready') return
+      if (!document.hidden && playingRef.current && visibleRef.current) p.play(); else p.pause()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [status])
   useEffect(() => {
     const p = playerRef.current
     if (p && status === 'ready') p.compare(mistake, wrong)
@@ -115,7 +132,7 @@ export default function Exercise3D({ ex, threeId, body = 'male', fallback, compa
       visibleRef.current = entry.isIntersecting
       const p = playerRef.current
       if (!p || status !== 'ready') return
-      if (entry.isIntersecting && playingRef.current) p.play(); else p.pause()
+      if (entry.isIntersecting && playingRef.current && !document.hidden) p.play(); else p.pause()
     }, { rootMargin: '80px 0px' })
     io.observe(el)
     return () => io.disconnect()

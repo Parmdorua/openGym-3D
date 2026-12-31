@@ -150,7 +150,8 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
       )}
     </div>
   )
-  return threeId
+  // Settings → Animations "Still only" (anim.still) keeps the motion off everywhere, 3D included.
+  return threeId && !anim.still
     ? <Exercise3D ex={ex} threeId={threeId} body={body} fallback={stock} compact={compact}
         mini={mini} minimizable={minimizable} onToggleSize={toggleSize} />
     : stock

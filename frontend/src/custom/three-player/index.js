@@ -305,6 +305,11 @@ class ExercisePlayer {
   }
   tick(time) {
     this.raf = 0;
+    const cap = this.options.maxFps;
+    if (cap && this.last && time - this.last < 1e3 / cap - 2) {
+      this.wake();
+      return;
+    }
     const dt = Math.min(1 / 12, this.last ? (time - this.last) / 1e3 : 0);
     this.last = time;
     let stale = false;

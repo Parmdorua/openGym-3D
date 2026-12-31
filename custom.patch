@@ -1,3 +1,49 @@
+diff --git a/frontend/package.json b/frontend/package.json
+index 2d03e3ed..b15f48e4 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -31,6 +31,7 @@
+     "react": "^19.3.1",
+     "react-dom": "^19.3.1",
+     "react-router-dom": "^7.18.4",
++    "three": "^0.188.0",
+     "zustand": "^5.0.15"
+   },
+   "devDependencies": {
+diff --git a/frontend/src/components/Media.jsx b/frontend/src/components/Media.jsx
+index 2c93e88e..b0a3ecbd 100644
+--- a/frontend/src/components/Media.jsx
++++ b/frontend/src/components/Media.jsx
+@@ -12,6 +12,7 @@ import { useAnimSources } from './Animations.jsx'
+ import { OwnMediaFlip } from './OwnExerciseMedia.jsx'
+ import { exMediaOf } from '../lib/ex-media.js'
+ import { reducedMotion } from '../lib/seasonal.js'
++import Exercise3D, { threeIdOf } from '../custom/Exercise3D.jsx'
+ 
+ // Your own photo or video on this built-in exercise (lib/ex-media.js), or null. The raw entry is
+ // selected, then read, so the store hands back the same value until it changes.
+@@ -119,7 +120,8 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
+     if (!playing && hasClip && el) { delete el.dataset.paused; autoplayMuted(el) }
+     setPlaying(p => !p)
+   }
+-  return (
++  const threeId = threeIdOf(ex)
++  const stock = (
+     <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} onClick={onTap}>
+       {failed === 'all'
+         ? <div className="exmedia-x"><Icon name="dumbbell" /></div>
+@@ -148,6 +150,11 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
+       )}
+     </div>
+   )
++  // Settings → Animations "Still only" (anim.still) keeps the motion off everywhere, 3D included.
++  return threeId && !anim.still
++    ? <Exercise3D ex={ex} threeId={threeId} body={body} fallback={stock} compact={compact}
++        mini={mini} minimizable={minimizable} onToggleSize={toggleSize} />
++    : stock
+ }
+ 
+ // In the phone app the clips come out of the app package through Capacitor's local server, which
 diff --git a/frontend/src/lib/page-layout.js b/frontend/src/lib/page-layout.js
 index 3a59c14e..5abab0c5 100644
 --- a/frontend/src/lib/page-layout.js
@@ -30,48 +76,3 @@ index 3ba651fb..9f2f1078 100644
        { id: 'streak', node: logged.length > 0 && motivationOn && <StreakCard info={streak} onHelp={() => calendarSheet(undefined, { help: true })} /> },
        // The month's challenges and the trophy shelf (lib/challenges.js), folded to one line.
        { id: 'challenges', node: workouts.length > 0 && motivationOn && <ChallengesStatsCard S={S} /> },
-diff --git a/frontend/package.json b/frontend/package.json
-index 2d03e3ed..b15f48e4 100644
---- a/frontend/package.json
-+++ b/frontend/package.json
-@@ -31,6 +31,7 @@
-     "react": "^19.3.1",
-     "react-dom": "^19.3.1",
-     "react-router-dom": "^7.18.4",
-+    "three": "^0.188.0",
-     "zustand": "^5.0.15"
-   },
-   "devDependencies": {
-diff --git a/frontend/src/components/Media.jsx b/frontend/src/components/Media.jsx
-index 2c93e88e..579d1857 100644
---- a/frontend/src/components/Media.jsx
-+++ b/frontend/src/components/Media.jsx
-@@ -12,6 +12,7 @@ import { useAnimSources } from './Animations.jsx'
- import { OwnMediaFlip } from './OwnExerciseMedia.jsx'
- import { exMediaOf } from '../lib/ex-media.js'
- import { reducedMotion } from '../lib/seasonal.js'
-+import Exercise3D, { threeIdOf } from '../custom/Exercise3D.jsx'
- 
- // Your own photo or video on this built-in exercise (lib/ex-media.js), or null. The raw entry is
- // selected, then read, so the store hands back the same value until it changes.
-@@ -119,7 +120,8 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
-     if (!playing && hasClip && el) { delete el.dataset.paused; autoplayMuted(el) }
-     setPlaying(p => !p)
-   }
--  return (
-+  const threeId = threeIdOf(ex)
-+  const stock = (
-     <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} onClick={onTap}>
-       {failed === 'all'
-         ? <div className="exmedia-x"><Icon name="dumbbell" /></div>
-@@ -148,6 +150,10 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
-       )}
-     </div>
-   )
-+  return threeId
-+    ? <Exercise3D ex={ex} threeId={threeId} body={body} fallback={stock} compact={compact}
-+        mini={mini} minimizable={minimizable} onToggleSize={toggleSize} />
-+    : stock
- }
- 
- // In the phone app the clips come out of the app package through Capacitor's local server, which
