@@ -38,6 +38,7 @@ export const PAGES = {
   ],
   stats: [
     { id: 'totals', label: 'Totals', group: 'overview' },
+    { id: 'monthcal', label: 'Month calendar', group: 'overview' },
     { id: 'streak', label: 'Streak', group: 'overview', needs: 'motivation' },
     { id: 'challenges', label: 'Challenges', group: 'overview', needs: 'motivation' },
     { id: 'dailyform', label: 'Daily form', group: 'overview', needs: 'health' },

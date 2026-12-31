@@ -1,0 +1,145 @@
+/* 自定义月视图（统计页）：每个日期除了训练状态，还显示当天训练最多的肌群单字标签。
+   样式类统一用 mc- 前缀，避免与官方 .cal-* 冲突。 */
+.mc-card { padding-bottom: 10px; }
+
+.mc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+.mc-head h2 { margin: 0; }
+
+.mc-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  /* 卡片内左右各留 2px 空白（卡片自身 padding 16px） */
+  margin: 10px -14px 0;
+}
+
+.mc-h {
+  text-align: center;
+  font-size: var(--fs-caption);
+  color: var(--label-2);
+  font-weight: 500;
+  padding: 2px 0;
+}
+
+.mc-d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  /* 允许格子随网格收缩，避免窄屏下标签撑开列导致溢出 */
+  min-width: 0;
+  /* 日期长条贴顶，顶部圆角跟随格子 */
+  padding: 0 0 4px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--label);
+  font-variant-numeric: tabular-nums;
+  transition: background var(--fast);
+}
+
+.mc-d:active { background: var(--press-fill); }
+.mc-d.blank { visibility: hidden; }
+/* 今日绿框用 outline，绘制在虚线边框之上 */
+.mc-d.today { outline: 1.8px solid var(--acc); outline-offset: -1.8px; }
+
+/* 内容层高于虚线，长条与标签会盖住虚线 */
+.mc-d .mc-bar,
+.mc-d .mc-dur,
+.mc-d .mc-tags { position: relative; z-index: 1; }
+
+/* 第 1 行：居顶的日期长条，底色表示训练状态，日期字固定白色 */
+.mc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  /* 日期字上下各留 2px */
+  padding: 2px 0;
+  /* 下角保持直角，上角由格子的圆角裁剪 */
+  border-radius: 0;
+  font-size: clamp(9px, 3.1vw, 14px);
+  font-weight: 600;
+  line-height: 1;
+}
+.mc-bar.done { background: var(--acc); color: #fff; }
+.mc-bar.plan { background: var(--label-3); color: #fff; }
+.mc-bar.ovr { background: var(--orange); color: #fff; }
+.mc-bar.noted { background: var(--indigo); color: #fff; }
+
+/* 已训练 / 已计划 / 已改期：格子内侧灰色虚线边框 */
+.mc-d:has(.mc-bar.done)::after {
+  content: '';
+  position: absolute;
+  inset: 0.5px;
+  z-index: 0;
+  border: 1px dashed var(--label-3);
+  border-radius: 9.5px;
+  pointer-events: none;
+}
+
+/* 今日只显示绿框，不再画虚线 */
+.mc-d.today::after { display: none; }
+
+/* 第 2 行：当天累计训练时长，无背景色 */
+.mc-dur {
+  font-size: clamp(9px, 2.6vw, 11px);
+  line-height: 1;
+  min-height: 1em;
+  color: var(--label-2);
+}
+
+/* 第 3 行起：训练部位标签，一行最多 3 个，超出换行 */
+.mc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 2px;
+}
+
+.mc-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  /* 尺寸随字号缩放，窄屏自动缩小，不会撑开格子 */
+  min-width: 1em;
+  height: 1.07em;
+  padding: 0 1px;
+  font-size: clamp(9px, 3.1vw, 14px);
+  line-height: 1;
+  border-radius: 3px;
+  background: #2FAD4F;
+  color: #000;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 前三个部位：红、橙、黄；第 4、5 个部位统一绿色（默认值） */
+.mc-tag.mc-t1 { background: #F25946; }
+.mc-tag.mc-t2 { background: #FA8628; }
+.mc-tag.mc-t3 { background: #FFC113; }
+
+.mc-legend {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 12px;
+  font-size: var(--fs-caption);
+  color: var(--label-3);
+}
+
+.mc-legend i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-inline-end: 5px;
+}
+
+.mc-hint { text-align: center; margin-top: 10px; }
